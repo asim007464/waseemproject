@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CONTACT_MAILTO } from "@/lib/contact";
 import Image from "next/image";
 import SectionHeading from "@/components/SectionHeading";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
@@ -7,7 +8,7 @@ import { ArrowRight, ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Portfolio | NWstudios",
+  title: "Portfolio | Waseem",
   description:
     "Explore our portfolio of completed web development projects for UK businesses.",
 };
@@ -256,8 +257,8 @@ export default function PortfolioPage() {
               description="Whether you need a new website, a redesign, or help fixing errors — we'd love to hear about your project."
               gradient
             />
-            <Link
-              href="/contact#form"
+            <a
+              href={CONTACT_MAILTO}
               className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-8 py-4 text-sm font-semibold shadow-xl hover:scale-105 transition-all duration-300 group"
             >
               Start Your Project
@@ -265,7 +266,7 @@ export default function PortfolioPage() {
                 size={16}
                 className="group-hover:translate-x-1 transition-transform"
               />
-            </Link>
+            </a>
           </AnimateOnScroll>
         </div>
       </section>

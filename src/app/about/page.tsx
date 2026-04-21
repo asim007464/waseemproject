@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CONTACT_MAILTO } from "@/lib/contact";
 import Image from "next/image";
 import SectionHeading from "@/components/SectionHeading";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
@@ -16,9 +17,9 @@ import {
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About | NWstudios",
+  title: "About | Waseem",
   description:
-    "Learn about NWstudios — a UK-based web development and design agency dedicated to helping businesses thrive online.",
+    "Learn about Waseem — a UK-based web development and design agency dedicated to helping businesses thrive online.",
 };
 
 const values = [
@@ -282,8 +283,8 @@ export default function AboutPage() {
               We&apos;d love to hear about your project. Get in touch and
               let&apos;s create something amazing.
             </p>
-            <Link
-              href="/contact#form"
+            <a
+              href={CONTACT_MAILTO}
               className="mt-10 inline-flex items-center gap-2 rounded-full bg-foreground px-8 py-4 text-sm font-semibold text-background hover:bg-foreground/90 hover:scale-105 transition-all duration-300 group"
             >
               Get in Touch
@@ -291,7 +292,7 @@ export default function AboutPage() {
                 size={16}
                 className="group-hover:translate-x-1 transition-transform"
               />
-            </Link>
+            </a>
           </AnimateOnScroll>
         </div>
       </section>

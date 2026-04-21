@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CONTACT_MAILTO } from "@/lib/contact";
 import Image from "next/image";
 import SectionHeading from "@/components/SectionHeading";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
@@ -76,7 +77,7 @@ const testimonials = [
   {
     name: "James Whitfield",
     role: "Director, Whitfield & Co.",
-    text: "NWstudios completely transformed our online presence. The new website is sleek, fast, and our enquiries have increased by 40% since launch.",
+    text: "Waseem completely transformed our online presence. The new website is sleek, fast, and our enquiries have increased by 40% since launch.",
     rating: 5,
     avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face",
   },
@@ -160,8 +161,8 @@ export default function Home() {
               redesign, or help fixing errors — we&apos;ve got you covered.
             </p>
             <div className="animate-fade-in-up delay-400 mt-8 sm:mt-10 flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
-              <Link
-                href="/contact#form"
+              <a
+                href={CONTACT_MAILTO}
                 className="group inline-flex items-center justify-center gap-2 rounded-xl bg-foreground px-6 sm:px-8 py-3.5 sm:py-4 text-sm font-semibold text-background hover:bg-foreground/90 transition-all duration-300"
               >
                 Start Your Project
@@ -169,7 +170,7 @@ export default function Home() {
                   size={16}
                   className="group-hover:translate-x-1 transition-transform"
                 />
-              </Link>
+              </a>
               <Link
                 href="/portfolio"
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/[0.1] px-6 sm:px-8 py-3.5 sm:py-4 text-sm font-semibold text-foreground hover:bg-white/[0.04] transition-all duration-300"
@@ -411,8 +412,8 @@ export default function Home() {
               tailored plan and quote. No obligation, no hidden fees.
             </p>
             <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
-              <Link
-                href="/contact#form"
+              <a
+                href={CONTACT_MAILTO}
                 className="group inline-flex items-center justify-center gap-2 rounded-xl bg-foreground px-6 sm:px-8 py-3.5 sm:py-4 text-sm font-semibold text-background hover:bg-foreground/90 transition-all duration-300"
               >
                 Get Your Free Quote
@@ -420,7 +421,7 @@ export default function Home() {
                   size={16}
                   className="group-hover:translate-x-1 transition-transform"
                 />
-              </Link>
+              </a>
               <Link
                 href="/portfolio"
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/[0.1] px-6 sm:px-8 py-3.5 sm:py-4 text-sm font-semibold text-foreground hover:bg-white/[0.04] transition-all duration-300"

@@ -1,12 +1,18 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import { Mail, Phone, MapPin } from "lucide-react";
+import {
+  CONTACT_EMAIL,
+  CONTACT_MAILTO,
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_TEL_HREF,
+} from "@/lib/contact";
 
-const quickLinks = [
+const quickLinks: { href: string; label: string; isExternal?: boolean }[] = [
   { href: "/services", label: "Services" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/about", label: "About Us" },
-  { href: "/contact#form", label: "Contact" },
+  { href: CONTACT_MAILTO, label: "Email us", isExternal: true },
 ];
 
 const services = [
@@ -29,7 +35,7 @@ export default function Footer() {
             <div className="flex items-center gap-2.5 mb-5">
               <Logo size={32} />
               <span className="text-lg font-bold tracking-tight text-foreground">
-                NWstudios
+                Waseem
               </span>
             </div>
             <p className="text-muted text-sm leading-relaxed">
@@ -46,12 +52,21 @@ export default function Footer() {
             <ul className="space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-muted hover:text-foreground transition-colors duration-300"
-                  >
-                    {link.label}
-                  </Link>
+                  {link.isExternal ? (
+                    <a
+                      href={link.href}
+                      className="text-sm text-muted hover:text-foreground transition-colors duration-300"
+                    >
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link
+                      href={link.href}
+                      className="text-sm text-muted hover:text-foreground transition-colors duration-300"
+                    >
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -77,15 +92,25 @@ export default function Footer() {
             <ul className="space-y-3">
               <li className="flex items-start gap-2.5 text-sm text-muted">
                 <Mail size={16} className="mt-0.5 shrink-0 text-muted" />
-                <span>hello@lailaweb.co.uk</span>
+                <a
+                  href={CONTACT_MAILTO}
+                  className="hover:text-foreground transition-colors duration-300"
+                >
+                  {CONTACT_EMAIL}
+                </a>
               </li>
               <li className="flex items-start gap-2.5 text-sm text-muted">
                 <Phone size={16} className="mt-0.5 shrink-0 text-muted" />
-                <span>+44 20 7946 0958</span>
+                <a
+                  href={CONTACT_TEL_HREF}
+                  className="hover:text-foreground transition-colors duration-300"
+                >
+                  {CONTACT_PHONE_DISPLAY}
+                </a>
               </li>
               <li className="flex items-start gap-2.5 text-sm text-muted">
                 <MapPin size={16} className="mt-0.5 shrink-0 text-muted" />
-                <span>London, United Kingdom</span>
+                <span>Available for remote clients UK-wide</span>
               </li>
             </ul>
           </div>
@@ -93,8 +118,7 @@ export default function Footer() {
 
         <div className="mt-10 sm:mt-14 pt-6 sm:pt-8 border-t border-white/[0.04] flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-muted/60">
-            &copy; {new Date().getFullYear()} NWstudios. All rights
-            reserved.
+            &copy; {new Date().getFullYear()} Waseem. All rights reserved.
           </p>
           <div className="flex gap-6">
             <Link

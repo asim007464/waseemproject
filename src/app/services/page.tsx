@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CONTACT_MAILTO } from "@/lib/contact";
 import Image from "next/image";
 import SectionHeading from "@/components/SectionHeading";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
@@ -18,7 +19,7 @@ import {
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Services | NWstudios",
+  title: "Services | Waseem",
   description:
     "Explore our web development, redesign, maintenance, and design services tailored for UK businesses.",
 };
@@ -346,8 +347,8 @@ export default function ServicesPage() {
               Tell us what you need and we&apos;ll provide a free, no-obligation
               quote within 24 hours.
             </p>
-            <Link
-              href="/contact#form"
+            <a
+              href={CONTACT_MAILTO}
               className="mt-10 inline-flex items-center gap-2 rounded-full bg-foreground text-background px-8 py-4 text-sm font-semibold hover:opacity-90 hover:scale-105 transition-all duration-300 group"
             >
               Get Your Free Quote
@@ -355,7 +356,7 @@ export default function ServicesPage() {
                 size={16}
                 className="group-hover:translate-x-1 transition-transform"
               />
-            </Link>
+            </a>
           </AnimateOnScroll>
         </div>
       </section>
